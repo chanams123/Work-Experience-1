@@ -62,6 +62,7 @@ a {
 
 img {
   max-width: 100%;
+  height: auto;
 }
 
 .container {
@@ -797,6 +798,60 @@ img {
   }
 
   .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* Hero: stack before the 600px image can push the page wider */
+@media (max-width: 1100px) {
+  .hero-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 40px;
+  }
+
+  .hero-text {
+    flex: none;
+  }
+
+  .hero-media {
+    width: 100%;
+    flex-shrink: 1;
+  }
+}
+
+/* Home header: let the logo and links wrap instead of overflowing */
+@media (max-width: 900px) {
+  .site-header--home .container {
+    flex-wrap: wrap;
+  }
+
+  .site-header--home nav {
+    width: 100%;
+  }
+
+  .site-header--home .nav-links {
+    flex-wrap: wrap;
+    gap: 8px 0;
+  }
+
+  .site-header--home .nav-links a {
+    padding: 6px 14px 6px 0;
+  }
+
+  .site-header--home .nav-links .btn {
+    margin-left: 0;
+  }
+}
+
+/* Playbook grid: tablet and phone */
+@media (max-width: 768px) {
+  .playbook-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .playbook-grid {
     grid-template-columns: 1fr;
   }
 }
